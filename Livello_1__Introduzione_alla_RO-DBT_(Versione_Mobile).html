@@ -1,0 +1,2962 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Oltre la Maschera — Gioco Terapeutico RO-DBT · Capitolo 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Comic illustration palette */
+      --comic-paper: #fdfaf4;
+      --comic-panel-alt: #eef2ed;
+      --comic-ink: #242a25;
+      --comic-skin-a: #f0cbb0;
+      --comic-skin-b: #dfb08e;
+      --comic-hair-a: #3b2d26;
+      --comic-hair-b: #6b4735;
+      --comic-shirt-a: #4b6b78;
+      --comic-shirt-b: #a85438;
+      --comic-shirt-c: #366948;
+      --comic-bubble: #ffffff;
+      --comic-thought: #f2ebe0;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-strong: 1.5px solid var(--outline);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+      --error-tint: rgb(184 50 48 / 0.08);
+      --error-border: 1.5px solid rgb(184 50 48 / 0.45);
+      --tertiary-tint: rgb(143 88 34 / 0.12);
+
+      /* Shared semantic tokens */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Type scale (tool form) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.03rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Main container: mobile-first & iframe-safe for Google Sites */
+    .app-shell {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      overflow-x: clip;
+    }
+
+    .app-shell * {
+      min-width: 0;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    .brand-block {
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .app-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .app-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 60ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .participant-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .measure {
+      max-width: 65ch;
+    }
+
+    /* Buttons (min 44px touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft-hover);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--border-soft);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .btn-ochre:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--error-tint);
+      color: var(--error);
+      border: var(--error-border);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .input-control,
+    .textarea-control,
+    .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-strong);
+      background-color: var(--comic-paper);
+      color: var(--on-surface);
+      font-size: 1rem;
+      line-height: 1.5;
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea-control {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .inline-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .inline-form-row .field-group {
+      flex: 1 1 240px;
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: var(--space-sm);
+    }
+
+    .status-banner.is-error {
+      background-color: var(--error-tint);
+      color: var(--error);
+      border: var(--error-border);
+    }
+
+    .status-banner.is-ok {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .status-banner.is-warn {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Canopy Almanac Step Strip */
+    .season-strip {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: var(--border-soft);
+    }
+
+    .season-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .season-cell.is-current {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+
+    .season-cell.is-done {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .season-cell.is-locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Login Stage Overview Grid */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .preview-chip-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border: var(--border-soft);
+    }
+
+    .mono-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    /* Comic Frame */
+    .stage-wrapper {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .comic-frame {
+      background-color: var(--comic-paper);
+      border-radius: var(--rounded-lg);
+      border: var(--border-strong);
+      padding: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .comic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--rounded);
+    }
+
+    .comic-caption {
+      margin: var(--space-sm) var(--space-xs) var(--space-xs);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Multiple Choice Options */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--comic-paper);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .choice-btn.is-wrong-explored {
+      background-color: var(--tertiary-tint);
+      box-shadow: inset 4px 0 0 var(--tertiary);
+    }
+
+    .choice-btn.is-correct-selected {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .choice-letter {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .choice-btn.is-correct-selected .choice-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .choice-btn.is-wrong-explored .choice-letter {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Psychoeducational Insight Box */
+    .feedback-panel {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-panel.is-psychoed {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-left: 5px solid var(--tertiary);
+    }
+
+    .feedback-panel.is-success {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 5px solid var(--primary);
+    }
+
+    .feedback-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* Reflection Box */
+    .reflection-card {
+      background-color: var(--comic-paper);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .reflection-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .save-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Summary & Clinician Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.85rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .kpi-caption {
+      font-size: 0.85rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--border-soft);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--comic-paper);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      min-width: 170px;
+    }
+
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+      min-width: 220px;
+      font-weight: 700;
+      background-color: var(--surface-container-low);
+    }
+
+    .matrix-table thead th {
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .participant-detail-card {
+      background-color: var(--comic-paper);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .qa-item {
+      border-top: var(--border-soft);
+      padding-top: var(--space-sm);
+    }
+
+    .qa-question {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .qa-answer {
+      margin: 0;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+    }
+
+    .code-box {
+      width: 100%;
+      min-height: 210px;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .footer-note {
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @container (max-width: 520px) {
+      .comic-frame {
+        padding: var(--space-xs);
+      }
+      .reflection-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .card,
+      .reflection-card,
+      .feedback-panel {
+        padding: var(--space-md);
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .btn {
+        width: 100%;
+      }
+      .header-actions .btn,
+      .season-cell,
+      .inline-compact-btn {
+        width: auto;
+      }
+      .participant-pill {
+        flex: 1 1 auto;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-block">
+        <p class="kicker">RO-DBT · Capitolo 1 · Percorso Interattivo</p>
+        <h1 class="app-title">Oltre la Maschera</h1>
+        <p class="app-subtitle">Un gioco terapeutico a tappe sullo stile ipercontrollato, la solitudine emotiva, i segnali sociali e il lavoro di squadra con il tuo team di cura.</p>
+      </div>
+      <div class="header-actions">
+        <div id="active-user-pill" class="participant-pill hidden">
+          <span id="active-user-label">Codice: —</span>
+          <button type="button" class="btn btn-ghost btn-sm inline-compact-btn" onclick="switchParticipant()">Cambia</button>
+        </div>
+        <button type="button" id="btn-open-clinician" class="btn btn-secondary btn-sm inline-compact-btn" onclick="toggleClinicianView()">Area Clinico</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Participant Login / Welcome -->
+    <main id="view-login">
+      <section class="card is-leaf-highlight">
+        <p class="kicker">Prima di iniziare</p>
+        <h2 class="card-title">Un passo alla volta, senza giudizi</h2>
+        <p class="measure">In questo percorso esplorerai <strong>5 scene a fumetto</strong> ispirate al Capitolo 1 del manuale RO-DBT per i disturbi alimentari. Se scegli un'opzione che non aiuta, non c'è alcun punteggio negativo: aprirai un breve spunto per capire come funziona la nostra mente e potrai riprovare subito con più chiarezza.</p>
+      </section>
+
+      <section class="card is-interactive" style="margin-top: var(--space-lg);">
+        <h2 class="card-title">Accedi con il tuo nome o codice anonimo</h2>
+        <p class="field-hint" style="margin-bottom: var(--space-md);">Puoi usare un soprannome o il codice concordato con il tuo terapeuta (es. <em>LUNA-04</em>). Ogni codice salva separatamente le proprie tappe e riflessioni.</p>
+
+        <div class="inline-form-row">
+          <div class="field-group">
+            <label class="field-label" for="participant-code-input">Nome o codice partecipante</label>
+            <input type="text" id="participant-code-input" class="input-control" maxlength="40" autocomplete="off" onkeydown="handleLoginKeydown(event)">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="startOrResumeParticipant()">Inizia o riprendi</button>
+        </div>
+        <div id="login-feedback" class="status-banner is-error hidden" role="alert"></div>
+      </section>
+
+      <section style="margin-top: var(--space-lg);">
+        <p class="kicker" style="margin-bottom: var(--space-sm);">Le 5 tappe del Capitolo 1</p>
+        <div class="preview-grid">
+          <div class="preview-chip-card">
+            <span class="mono-tag">Tappa 1</span>
+            <strong>Lo stile ipercontrollato (OC)</strong>
+            <span class="field-hint">Quando il bisogno di perfezione e controllo diventa una gabbia.</span>
+          </div>
+          <div class="preview-chip-card">
+            <span class="mono-tag">Tappa 2</span>
+            <strong>Solitudine emotiva</strong>
+            <span class="field-hint">Sentirsi distanti anche in mezzo agli altri dietro il "va tutto bene".</span>
+          </div>
+          <div class="preview-chip-card">
+            <span class="mono-tag">Tappa 3</span>
+            <strong>Segnalazione sociale</strong>
+            <span class="field-hint">Come postura, sguardo e silenzio parlano al sistema nervoso altrui.</span>
+          </div>
+          <div class="preview-chip-card">
+            <span class="mono-tag">Tappa 4</span>
+            <strong>Valori, riposo e gioco</strong>
+            <span class="field-hint">Scegliere ciò che conta davvero oltre le regole rigide.</span>
+          </div>
+          <div class="preview-chip-card">
+            <span class="mono-tag">Tappa 5</span>
+            <strong>Il Team di Cura</strong>
+            <span class="field-hint">Portare le difficoltà reali in terapia, senza dover essere perfetti.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: Interactive Stage Game -->
+    <section id="view-game" class="stage-wrapper hidden" aria-live="polite">
+      <!-- Almanac Step Rhythm Strip -->
+      <div class="season-strip" role="navigation" aria-label="Avanzamento tappe Capitolo 1">
+        <span id="step-strip-label" class="season-strip-label">Tappa 1 di 5</span>
+        <div id="step-strip-cells" class="season-cells"></div>
+      </div>
+
+      <!-- Stage Content Card -->
+      <article class="card is-interactive">
+        <p id="stage-kicker" class="kicker">Sottoargomento 1</p>
+        <h2 id="stage-title" class="card-title">Titolo tappa</h2>
+        <p id="stage-intro" class="measure"></p>
+
+        <!-- Static Comic Scene -->
+        <div class="comic-frame" style="margin-top: var(--space-md);">
+          <div id="comic-svg-host"></div>
+          <p id="comic-caption" class="comic-caption"></p>
+        </div>
+
+        <!-- Multiple Choice Section -->
+        <div style="margin-top: var(--space-lg);">
+          <h3 id="stage-question" style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: 0 0 var(--space-xs) 0;">Domanda</h3>
+          <p class="field-hint">Scegli una delle 3 opzioni per esplorare cosa accade in questa situazione:</p>
+          <div id="choices-container" class="choices-list"></div>
+        </div>
+
+        <!-- Psychoeducational Deep-Dive (for wrong choices) -->
+        <div id="psychoed-box" class="feedback-panel is-psychoed hidden" style="margin-top: var(--space-md);">
+          <p class="mono-tag" style="margin: 0; color: var(--on-tertiary-container);">Approfondimento psicoeducativo RO-DBT</p>
+          <h4 id="psychoed-title" class="feedback-heading">Osserviamo insieme</h4>
+          <p id="psychoed-body" class="measure" style="margin: 0;"></p>
+          <div style="margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-ochre btn-sm" onclick="returnToChoices()">Torna alle scelte e riprova</button>
+          </div>
+        </div>
+
+        <!-- Correct Insight Box -->
+        <div id="success-box" class="feedback-panel is-success hidden" style="margin-top: var(--space-md);">
+          <p class="mono-tag" style="margin: 0; color: var(--on-primary-container);">Strategia compresa</p>
+          <h4 id="success-title" class="feedback-heading">Ottima intuizione!</h4>
+          <p id="success-body" class="measure" style="margin: 0;"></p>
+        </div>
+      </article>
+
+      <!-- Personal Reflection Card (Unlocks on Correct Choice) -->
+      <section id="reflection-section" class="reflection-card hidden">
+        <div>
+          <p class="kicker">Spazio di auto-indagine personale</p>
+          <div class="field-group">
+            <label id="reflection-label" class="field-label" for="reflection-textarea">Domanda di riflessione personale</label>
+            <p class="field-hint">Scrivi liberamente ciò che noti in te, senza cercare risposte "giuste". Questo spazio è tuo e del tuo percorso clinico.</p>
+            <textarea id="reflection-textarea" class="textarea-control" rows="4" oninput="handleReflectionInput()"></textarea>
+          </div>
+        </div>
+
+        <div class="reflection-footer">
+          <span id="reflection-save-status" class="save-meta">Pronto per il salvataggio</span>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="saveCurrentReflection(true)">Salva riflessione</button>
+            <button type="button" id="btn-next-stage" class="btn btn-primary" onclick="goToNextStage()">Prosegui alla tappa successiva →</button>
+          </div>
+        </div>
+        <div id="reflection-sync-banner" class="status-banner is-ok hidden"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 2B: Chapter 1 Completion Summary -->
+    <section id="view-summary" class="stage-wrapper hidden">
+      <div class="card is-leaf-highlight">
+        <p class="kicker">Capitolo 1 completato</p>
+        <h2 class="card-title">Hai esplorato tutte le 5 tappe!</h2>
+        <p class="measure">Hai visto come lo stile ipercontrollato possa proteggere ma anche isolare, quanto conti la solitudine emotiva, come i segnali sociali parlino per noi, e perché i valori personali e l'alleanza con il team di cura siano fondamentali.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="reopenStage(0)">Rivedi le tappe</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadParticipantSummaryTxt()">Scarica il mio riepilogo (.txt)</button>
+          <button type="button" class="btn btn-ochre" onclick="switchParticipant()">Concludi e cambia partecipante</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <h3 class="card-title">Le tue riflessioni personali — Capitolo 1</h3>
+        <div id="summary-reflections-list" class="summary-list"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 3: PIN-Protected Clinician Area -->
+    <section id="view-clinician" class="stage-wrapper hidden">
+      <!-- PIN Gate -->
+      <div id="clinician-pin-gate" class="card is-interactive">
+        <p class="kicker">Accesso riservato</p>
+        <h2 class="card-title">Area Clinico</h2>
+        <p class="measure field-hint" style="margin-bottom: var(--space-md);">Inserisci il PIN clinico per consultare le riflessioni dei partecipanti, esportare i dati in Excel (.xlsx) e configurare l'invio automatico su Google Sheets.</p>
+
+        <div class="inline-form-row">
+          <div class="field-group">
+            <label class="field-label" for="clinician-pin-input">PIN Clinico</label>
+            <input type="password" id="clinician-pin-input" class="input-control" inputmode="numeric" maxlength="12" autocomplete="off" onkeydown="handlePinKeydown(event)">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="unlockClinicianArea()">Sblocca Area Clinico</button>
+          <button type="button" class="btn btn-secondary" onclick="closeClinicianArea()">Torna al percorso</button>
+        </div>
+        <p class="field-hint" style="margin-top: var(--space-sm);">PIN iniziale predefinito: <strong>2401</strong> (puoi modificarlo dopo l'accesso).</p>
+        <div id="pin-error-banner" class="status-banner is-error hidden" role="alert"></div>
+      </div>
+
+      <!-- Unlocked Clinician Dashboard -->
+      <div id="clinician-dashboard" class="stage-wrapper hidden">
+        <div class="card is-leaf-highlight" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <div>
+            <p class="kicker" style="color: var(--on-primary-container);">Area Clinico sbloccata</p>
+            <h2 class="card-title" style="margin-bottom: 0;">Monitoraggio e Raccolta Riflessioni</h2>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="lockAndExitClinician()">Blocca e torna al gioco</button>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="mono-tag">Partecipanti</span>
+            <span id="kpi-participants" class="kpi-value">0</span>
+            <span class="kpi-caption">Codici salvati</span>
+          </div>
+          <div class="kpi-card">
+            <span class="mono-tag">Completati</span>
+            <span id="kpi-completed" class="kpi-value">0</span>
+            <span class="kpi-caption">Capitolo 1 (5/5 tappe)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="mono-tag">Riflessioni</span>
+            <span id="kpi-reflections" class="kpi-value">0</span>
+            <span class="kpi-caption">Risposte personali scritte</span>
+          </div>
+          <div class="kpi-card">
+            <span class="mono-tag">Google Sheets</span>
+            <span id="kpi-sheets-status" class="kpi-value" style="font-size: 1.15rem; padding-top: 0.35rem;">Non collegato</span>
+            <span id="kpi-storage-mode" class="kpi-caption">Archivio locale app</span>
+          </div>
+        </div>
+
+        <!-- Clinician Sub-Navigation -->
+        <div class="tab-bar" role="tablist" aria-label="Sezioni Area Clinico">
+          <button type="button" id="tab-btn-matrix" class="tab-btn is-active" onclick="setClinicianTab('matrix')">Matrice &amp; Partecipanti</button>
+          <button type="button" id="tab-btn-export" class="tab-btn" onclick="setClinicianTab('export')">Esporta Excel (.xlsx)</button>
+          <button type="button" id="tab-btn-sheets" class="tab-btn" onclick="setClinicianTab('sheets')">Google Sheets &amp; PIN</button>
+        </div>
+
+        <!-- Tab 1: Matrix & Individual Participant View -->
+        <div id="clinician-tab-matrix" class="stage-wrapper">
+          <section class="card">
+            <h3 class="card-title">Matrice Capitolo 1 (Partecipanti in colonna · Domande in riga)</h3>
+            <p class="field-hint" style="margin-bottom: var(--space-md);">Anteprima esatta della struttura esportata in Excel e inviata a Google Sheets.</p>
+            <div id="matrix-empty-state" class="status-banner is-warn hidden">Nessun partecipante ha ancora iniziato il percorso. Inserisci un codice dalla schermata iniziale per iniziare a raccogliere dati.</div>
+            <div id="matrix-table-wrap" class="table-scroll">
+              <table class="matrix-table">
+                <thead id="matrix-thead"></thead>
+                <tbody id="matrix-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="inline-form-row" style="margin-bottom: var(--space-md);">
+              <div class="field-group">
+                <label class="field-label" for="clinician-participant-select">Consulta scheda individuale partecipante</label>
+                <select id="clinician-participant-select" class="select-control" onchange="renderSelectedParticipantDetail()"></select>
+              </div>
+              <button type="button" id="btn-delete-participant" class="btn btn-danger-soft btn-sm" onclick="handleDeleteParticipantClick(this)">Elimina partecipante</button>
+            </div>
+            <div id="clinician-participant-detail" class="participant-detail-card"></div>
+          </section>
+        </div>
+
+        <!-- Tab 2: Excel (.xlsx) & CSV Export -->
+        <div id="clinician-tab-export" class="stage-wrapper hidden">
+          <section class="card">
+            <h3 class="card-title">Esportazione Excel (.xlsx) multi-partecipante</h3>
+            <p class="measure">Il file generato contiene un foglio dedicato per il capitolo (<strong>Capitolo 1 - Stile OC</strong>), con i <strong>nomi o codici dei partecipanti disposti in colonna (ascissa)</strong> e i <strong>metadati e le 5 domande di riflessione disposti in riga (ordinata)</strong>.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="exportWorkbookXlsx()">Scarica file Excel (.xlsx)</button>
+              <button type="button" class="btn btn-secondary" onclick="exportChapterCsv()">Scarica file CSV (.csv)</button>
+            </div>
+            <div id="export-feedback" class="status-banner is-ok hidden"></div>
+          </section>
+        </div>
+
+        <!-- Tab 3: Google Apps Script & PIN Settings -->
+        <div id="clinician-tab-sheets" class="stage-wrapper hidden">
+          <section class="card">
+            <h3 class="card-title">Collegamento automatico Google Sheets (Apps Script)</h3>
+            <p class="measure field-hint" style="margin-bottom: var(--space-md);">Collega l'URL della tua Web App di Google Apps Script per salvare automaticamente in tempo reale su Google Sheets le riflessioni dei pazienti che utilizzano il gioco online (es. incorporato su Google Sites).</p>
+
+            <div class="field-group">
+              <label class="field-label" for="gas-url-input">URL Web App Google Apps Script</label>
+              <input type="url" id="gas-url-input" class="input-control" placeholder="Incolla l'URL completo della Web App distribuita (.../macros/s/.../exec)">
+            </div>
+
+            <div style="display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-md);">
+              <input type="checkbox" id="gas-autosync-checkbox" style="width: 22px; height: 22px; accent-color: var(--primary);" onchange="saveClinicianSettings()">
+              <label for="gas-autosync-checkbox" style="font-weight: 600; cursor: pointer;">Invia automaticamente online ad ogni salvataggio riflessione o avanzamento tappa</label>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="saveClinicianSettings()">Salva impostazioni URL</button>
+              <button type="button" class="btn btn-secondary" onclick="syncAllParticipantsToSheets()">Invia tutti i partecipanti ora</button>
+            </div>
+
+            <div id="gas-status-banner" class="status-banner is-ok hidden"></div>
+
+            <details style="margin-top: var(--space-lg);">
+              <summary style="font-weight: 700; cursor: pointer; color: var(--primary); min-height: 44px; display: flex; align-items: center;">Istruzioni e codice Google Apps Script pronto da copiare</summary>
+              <div style="margin-top: var(--space-sm); display: flex; flex-direction: column; gap: var(--space-sm);">
+                <ol style="margin: 0; padding-left: var(--space-lg); color: var(--on-surface-variant); font-size: 0.92rem;">
+                  <li>Apri un nuovo foglio Google Sheets e seleziona <strong>Estensioni &rarr; Apps Script</strong>.</li>
+                  <li>Sostituisci tutto il codice con quello qui sotto e salva.</li>
+                  <li>Clicca <strong>Esegui il deployment &rarr; Nuovo deployment &rarr; Tipo: App web</strong>.</li>
+                  <li>Imposta <em>Esegui come: Me</em> e <em>Chi ha accesso: Chiunque</em>, poi copia l'URL generato e incollalo nel campo qui sopra.</li>
+                </ol>
+                <textarea id="gas-script-code" class="code-box" readonly></textarea>
+                <div>
+                  <button type="button" class="btn btn-ochre btn-sm" onclick="copyAppsScriptCode()">Copia codice Apps Script</button>
+                  <span id="copy-script-feedback" class="save-meta" style="margin-left: var(--space-sm);"></span>
+                </div>
+              </div>
+            </details>
+          </section>
+
+          <section class="card">
+            <h3 class="card-title">Sicurezza — Modifica PIN Clinico</h3>
+            <div class="inline-form-row">
+              <div class="field-group">
+                <label class="field-label" for="new-pin-input">Nuovo PIN (4–12 caratteri)</label>
+                <input type="text" id="new-pin-input" class="input-control" inputmode="numeric" maxlength="12" autocomplete="off">
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="updateClinicianPin()">Aggiorna PIN</button>
+            </div>
+            <div id="pin-update-banner" class="status-banner is-ok hidden"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <p style="margin: 0;">Contenuti psicoeducativi ispirati al Capitolo 1 di <em>The Radically Open DBT Workbook for Eating Disorders</em> (K. D. Hall, E. Astrachan-Fletcher, M. Simic). Strumento di supporto terapeutico per adolescenti e giovani adulti; non sostituisce il percorso clinico individuale.</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CHAPTER 1 THERAPEUTIC DATA (RO-DBT FOR EATING DISORDERS)
+    // =========================================================================
+    const CHAPTERS_META = [
+      {
+        id: `cap1`,
+        sheetName: `Capitolo 1 - Stile OC`,
+        title: `Capitolo 1: Stile Ipercontrollato, Solitudine e Team di Cura`
+      }
+    ];
+
+    const STAGES = [
+      {
+        id: `tappa_1`,
+        kicker: `Tappa 1 · Lo stile ipercontrollato (OC)`,
+        title: `Quando l'autocontrollo diventa una gabbia`,
+        intro: `L'autocontrollo aiuta a studiare, organizzarsi e perseverare. Ma nello stile ipercontrollato (OC), il bisogno di perfezione e regole rigide diventa eccessivo: toglie spontaneità, crea ansia da errore e riduce la gioia di vivere.`,
+        comicCaption: `Sofia passa la sera a riscrivere la propria tabella "perfetta", rifiutando l'invito degli amici per paura di perdere il controllo.`,
+        comicSvg: `
+          <svg class="comic-svg" viewBox="0 0 540 290" role="img" aria-label="Fumetto Tappa 1: Sofia alla scrivania con una tabella rigida che rifiuta un messaggio degli amici">
+            <rect x="0" y="0" width="540" height="290" fill="var(--comic-paper)"/>
+            <!-- Panel 1 -->
+            <rect x="10" y="10" width="254" height="270" rx="10" fill="var(--surface-container-low)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">SCENA 1 · ORE 22:30</text>
+            <!-- Desk and rigid chart -->
+            <rect x="26" y="196" width="222" height="14" rx="4" fill="var(--surface-container-high)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <rect x="44" y="156" width="84" height="42" rx="3" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <line x1="52" y1="168" x2="120" y2="168" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="52" y1="178" x2="120" y2="178" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="52" y1="188" x2="112" y2="188" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Sofia hunched tense -->
+            <path d="M148 210 C148 164 214 164 214 210 Z" fill="var(--comic-shirt-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="181" cy="144" r="24" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M157 142 C158 114 205 114 206 142 C196 128 168 128 157 142 Z" fill="var(--comic-hair-a)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <!-- Tense brows -->
+            <line x1="169" y1="138" x2="177" y2="141" stroke="var(--comic-ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="193" y1="138" x2="185" y2="141" stroke="var(--comic-ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="173" cy="145" r="2.2" fill="var(--comic-ink)"/>
+            <circle cx="189" cy="145" r="2.2" fill="var(--comic-ink)"/>
+            <line x1="174" y1="156" x2="188" y2="156" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Thought bubble -->
+            <rect x="24" y="42" width="220" height="58" rx="14" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <circle cx="152" cy="108" r="5" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="1.8"/>
+            <circle cx="160" cy="118" r="3" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <text x="36" y="64" font-family="var(--font-body)" font-size="13.5" font-weight="700" fill="var(--comic-ink)">Devo riscrivere il piano:</text>
+            <text x="36" y="84" font-family="var(--font-body)" font-size="13.5" font-weight="700" fill="var(--comic-ink)">un solo errore rovina tutto!</text>
+
+            <!-- Panel 2 -->
+            <rect x="276" y="10" width="254" height="270" rx="10" fill="var(--comic-panel-alt)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="288" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">SCENA 2 · IL MESSAGGIO</text>
+            <!-- Phone notification -->
+            <rect x="292" y="44" width="166" height="46" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="304" y="64" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-primary-container)">Amici: "Usciamo 20 min</text>
+            <text x="304" y="81" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-primary-container)">a prendere aria?"</text>
+            <!-- Sofia holding phone rigidly -->
+            <path d="M352 246 C352 192 436 192 436 246 Z" fill="var(--comic-shirt-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="394" cy="166" r="26" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M368 164 C369 134 419 134 420 164 C409 149 380 149 368 164 Z" fill="var(--comic-hair-a)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <circle cx="385" cy="168" r="2.3" fill="var(--comic-ink)"/>
+            <circle cx="403" cy="168" r="2.3" fill="var(--comic-ink)"/>
+            <path d="M385 181 Q394 176 403 181" fill="none" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Phone in hand -->
+            <rect x="332" y="196" width="24" height="40" rx="4" fill="var(--comic-ink)"/>
+            <rect x="335" y="201" width="18" height="28" rx="2" fill="var(--primary-container)"/>
+            <!-- Speech bubble -->
+            <rect x="294" y="100" width="222" height="42" rx="12" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="306" y="118" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">"Non posso. Se non è tutto al</text>
+            <text x="306" y="135" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">100%, perdo il controllo."</text>
+          </svg>
+        `,
+        question: `Osservando Sofia, qual è la trappola principale dello stile ipercontrollato?`,
+        choices: [
+          {
+            id: `A`,
+            isCorrect: false,
+            text: `Significa che Sofia non ha abbastanza forza di volontà e dovrebbe perfezionare ancora di più il suo metodo.`,
+            feedbackTitle: `Attenzione alla voce del perfezionismo`,
+            feedbackBody: `Spesso chi ha uno stile OC pensa proprio questo: "Se sono in ansia, devo sforzarmi di più e controllare meglio". In realtà il problema non è la mancanza di disciplina, ma un eccesso di controllo rigido. Più stringiamo le regole su cibo, corpo o studio, più aumenta la paura di sbagliare e meno spazio resta per respirare.`
+          },
+          {
+            id: `B`,
+            isCorrect: true,
+            text: `Il controllo rigido offre un sollievo momentaneo dall'ansia, ma imprigiona nella paura dell'errore e allontana da amicizie e flessibilità.`,
+            feedbackTitle: `Esatto! Riconoscere la gabbia è il primo passo`,
+            feedbackBody: `L'autocontrollo è una risorsa utile quando è flessibile. Nello stile ipercontrollato (OC), invece, ogni piccolo imprevisto sembra pericoloso e l'iper-organizzazione ruba spazio alla vita, al riposo e alle relazioni.`
+          },
+          {
+            id: `C`,
+            isCorrect: false,
+            text: `Per stare bene dovrebbe eliminare qualsiasi regola o programma e agire sempre d'impulso.`,
+            feedbackTitle: `Non è una gara tra "tutto o niente"`,
+            feedbackBody: `La RO-DBT non chiede di diventare impulsivi o caotici! La guarigione non consiste nel passare da un estremo all'altro, ma nello spostarsi dalla rigidità alla flessibilità: notare quando una regola ti aiuta e quando invece ti sta bloccando.`
+          }
+        ],
+        reflectionQuestion: `In quali momenti della tua settimana senti che il bisogno di controllo o perfezione (su cibo, corpo, studio o programmi) ti rassicura sul momento, ma poi ti toglie libertà o leggerezza?`
+      },
+      {
+        id: `tappa_2`,
+        kicker: `Tappa 2 · La solitudine emotiva`,
+        title: `Soli anche in una stanza piena di persone`,
+        intro: `Il manuale RO-DBT sottolinea che il cuore della sofferenza OC è la solitudine emotiva: sentirsi distanti e non visti dagli altri, spesso perché si indossa una maschera calma ed efficiente che nasconde ogni fatica.`,
+        comicCaption: `Alla pausa in mensa Matteo sorride educatamente e dice "Tutto benissimo!", mentre dentro si sente lontano chilometri.`,
+        comicSvg: `
+          <svg class="comic-svg" viewBox="0 0 540 290" role="img" aria-label="Fumetto Tappa 2: Matteo dice che va tutto bene ai compagni ma dentro si sente emotivamente solo">
+            <rect x="0" y="0" width="540" height="290" fill="var(--comic-paper)"/>
+            <!-- Panel 1 -->
+            <rect x="10" y="10" width="254" height="270" rx="10" fill="var(--surface-container-low)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">SCENA 1 · LA PAUSA</text>
+            <!-- Friend on left -->
+            <path d="M36 250 C36 202 100 202 100 250 Z" fill="var(--comic-shirt-c)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="68" cy="178" r="22" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M46 174 C48 150 88 150 90 174 Z" fill="var(--comic-hair-b)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <circle cx="62" cy="179" r="2" fill="var(--comic-ink)"/>
+            <circle cx="76" cy="179" r="2" fill="var(--comic-ink)"/>
+            <path d="M62 188 Q69 194 76 188" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+            <!-- Friend bubble -->
+            <rect x="22" y="46" width="142" height="42" rx="12" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="34" y="64" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">"Ehi Matteo,</text>
+            <text x="34" y="80" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">come va oggi?"</text>
+            <!-- Matteo masked smile -->
+            <path d="M156 250 C156 200 226 200 226 250 Z" fill="var(--comic-shirt-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="191" cy="174" r="23" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M168 170 C170 144 212 144 214 170 Z" fill="var(--comic-hair-a)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <circle cx="183" cy="176" r="2.1" fill="var(--comic-ink)"/>
+            <circle cx="199" cy="176" r="2.1" fill="var(--comic-ink)"/>
+            <!-- Flat tight smile -->
+            <line x1="183" y1="187" x2="199" y2="187" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="116" y="96" width="136" height="42" rx="12" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="128" y="114" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">"Tutto benissimo,</text>
+            <text x="128" y="130" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">zero problemi!"</text>
+
+            <!-- Panel 2 -->
+            <rect x="276" y="10" width="254" height="270" rx="10" fill="var(--surface-container)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="288" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-4)">SCENA 2 · DENTRO DI SÉ</text>
+            <!-- Glass wall metaphor -->
+            <line x1="342" y1="54" x2="342" y2="262" stroke="var(--data-4)" stroke-width="3" stroke-dasharray="6 5"/>
+            <path d="M380 250 C380 198 456 198 456 250 Z" fill="var(--comic-shirt-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="418" cy="172" r="25" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M393 168 C395 141 441 141 443 168 Z" fill="var(--comic-hair-a)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <circle cx="409" cy="174" r="2.2" fill="var(--comic-ink)"/>
+            <circle cx="427" cy="174" r="2.2" fill="var(--comic-ink)"/>
+            <path d="M410 187 Q418 182 426 187" fill="none" stroke="var(--comic-ink)" stroke-width="2.2"/>
+            <rect x="300" y="46" width="214" height="66" rx="14" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="312" y="68" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">C'è un muro invisibile:</text>
+            <text x="312" y="86" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">se mostro la fatica, sarò</text>
+            <text x="312" y="103" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">un peso per gli altri...</text>
+          </svg>
+        `,
+        question: `Perché Matteo si sente così solo pur essendo circondato da compagni amichevoli?`,
+        choices: [
+          {
+            id: `A`,
+            isCorrect: false,
+            text: `Perché gli altri sono superficiali e dovrebbero intuire da soli che Matteo sta fingendo.`,
+            feedbackTitle: `Gli altri non possono leggere i nostri pensieri`,
+            feedbackBody: `Quando abbiamo paura di disturbare o essere giudicati, costruiamo una facciata così convincente da mandare agli altri il messaggio "Non preoccupatevi, sto benissimo". Non è cattiveria degli altri: è la nostra maschera che funziona fin troppo bene.`
+          },
+          {
+            id: `B`,
+            isCorrect: false,
+            text: `Perché prima bisogna guarire completamente da soli, e solo dopo si può stare bene con gli amici.`,
+            feedbackTitle: `L'autosufficienza estrema alimenta la solitudine`,
+            feedbackBody: `Il mito dell'ipercontrollo dice: "Devo sistemarmi da solo/a prima di farmi vedere fragile". In RO-DBT succede l'opposto: la solitudine emotiva si scioglie proprio facendo piccoli passi di sincerità mentre si sta ancora attraversando la fatica.`
+          },
+          {
+            id: `C`,
+            isCorrect: true,
+            text: `Perché nascondere ogni fragilità dietro il "va tutto bene" impedisce una connessione reale e rafforza la solitudine emotiva.`,
+            feedbackTitle: `Esatto! La vulnerabilità dosata crea vicinanza`,
+            feedbackBody: `In RO-DBT la solitudine emotiva non dipende da quante persone ci stanno accanto, ma da quanto ci concediamo di essere conosciuti davvero. Sentirsi soli è un segnale che invita a cercare un piccolo contatto sicuro, non una colpa.`
+          }
+        ],
+        reflectionQuestion: `Ti è mai capitato di dire "va tutto bene" mentre dentro ti sentivi solo/a o sotto pressione? Cosa temevi potesse accadere se avessi mostrato anche solo un 10% di ciò che provavi davvero?`
+      },
+      {
+        id: `tappa_3`,
+        kicker: `Tappa 3 · La segnalazione sociale`,
+        title: `Anche il silenzio e la postura parlano`,
+        intro: `In RO-DBT la segnalazione sociale è fondamentale: espressioni del viso, tono di voce e postura inviano messaggi continui al sistema nervoso degli altri. Quando blocchiamo le emozioni, chi si avvicina può leggere "freddezza" o "rifiuto".`,
+        comicCaption: `Elena resta a braccia conserte e sguardo fisso in basso; la compagna percepisce chiusura e fa un passo indietro.`,
+        comicSvg: `
+          <svg class="comic-svg" viewBox="0 0 540 290" role="img" aria-label="Fumetto Tappa 3: Elena con postura chiusa e volto inespressivo che involontariamente allontana una compagna">
+            <rect x="0" y="0" width="540" height="290" fill="var(--comic-paper)"/>
+            <!-- Panel 1 -->
+            <rect x="10" y="10" width="254" height="270" rx="10" fill="var(--surface-container-low)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">SCENA 1 · SEGNALE CHIUSO</text>
+            <!-- Elena closed posture -->
+            <path d="M132 250 C132 194 216 194 216 250 Z" fill="var(--comic-shirt-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <!-- Crossed arms -->
+            <path d="M144 218 L202 228 M204 216 L146 229" stroke="var(--comic-ink)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="174" cy="168" r="24" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M150 164 C152 136 196 136 198 164 Z" fill="var(--comic-hair-b)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <!-- Eyes looking down, flat mouth -->
+            <path d="M162 170 Q166 173 170 170" fill="none" stroke="var(--comic-ink)" stroke-width="2.2"/>
+            <path d="M178 170 Q182 173 186 170" fill="none" stroke="var(--comic-ink)" stroke-width="2.2"/>
+            <line x1="168" y1="181" x2="180" y2="181" stroke="var(--comic-ink)" stroke-width="2"/>
+            <!-- Peer approaching -->
+            <path d="M24 250 C24 206 82 206 82 250 Z" fill="var(--comic-shirt-c)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="53" cy="184" r="20" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="48" cy="184" r="2" fill="var(--comic-ink)"/>
+            <circle cx="59" cy="184" r="2" fill="var(--comic-ink)"/>
+            <path d="M48 192 Q54 196 60 192" fill="none" stroke="var(--comic-ink)" stroke-width="1.8"/>
+            <rect x="22" y="44" width="224" height="44" rx="12" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="34" y="63" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">Amica: "Ti va di sederti con noi?"</text>
+            <text x="34" y="80" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--tertiary)">Elena (occhi bassi): "È uguale..."</text>
+
+            <!-- Panel 2 -->
+            <rect x="276" y="10" width="254" height="270" rx="10" fill="var(--comic-panel-alt)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="288" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-3)">SCENA 2 · L'EFFETTO</text>
+            <!-- Peer stepping back uncertain -->
+            <path d="M300 250 C300 202 364 202 364 250 Z" fill="var(--comic-shirt-c)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="332" cy="178" r="22" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="326" cy="178" r="2" fill="var(--comic-ink)"/>
+            <circle cx="338" cy="178" r="2" fill="var(--comic-ink)"/>
+            <line x1="326" y1="188" x2="338" y2="188" stroke="var(--comic-ink)" stroke-width="2"/>
+            <!-- Arrow stepping away -->
+            <path d="M402 224 L376 224 M384 216 L376 224 L384 232" fill="none" stroke="var(--data-3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="292" y="46" width="222" height="62" rx="14" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="304" y="67" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">Amica (tra sé): "Forse ce l'ha</text>
+            <text x="304" y="84" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">con me o vuole stare sola.</text>
+            <text x="304" y="100" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">Meglio non disturbare."</text>
+          </svg>
+        `,
+        question: `Come può Elena cambiare il proprio segnale sociale senza forzarsi a fingere?`,
+        choices: [
+          {
+            id: `A`,
+            isCorrect: true,
+            text: `Sciogliere un po' le spalle, alzare lo sguardo per un istante e dire in modo semplice: "Sì grazie, oggi sono solo un po' tesa".`,
+            feedbackTitle: `Esatto! Attivare il sistema di sicurezza sociale`,
+            feedbackBody: `Bastano micro-segnali fisici (spalle morbide, contatto visivo breve, un mezzo sorriso o una frase breve e sincera) per rassicurare il sistema nervoso dell'altro: "Non ti sto respingendo, mi fa piacere". È così che nella RO-DBT si apre una porta alla vicinanza.`
+          },
+          {
+            id: `B`,
+            isCorrect: false,
+            text: `Mettersi a ridere forte e fingere un entusiasmo esagerato anche se dentro si sente molto agitata.`,
+            feedbackTitle: `Fingere entusiasmo stanca il doppio`,
+            feedbackBody: `Recitare allegria forzata è ancora un modo di mascherarsi: gli altri spesso avvertono che qualcosa non torna e tu sprechi moltissima energia. Una segnalazione sociale efficace è piccola, gentile e coerente con ciò che provi.`
+          },
+          {
+            id: `C`,
+            isCorrect: false,
+            text: `Restare immobile e in silenzio, così da non inviare proprio nessun segnale e non rischiare di sbagliare.`,
+            feedbackTitle: `È impossibile NON segnalare`,
+            feedbackBody: `Uno dei principi chiave della RO-DBT è che siamo sempre in comunicazione: anche il silenzio immobile, le braccia conserte o il viso inespressivo sono segnali potenti, che il cervello altrui interpreta spesso come minaccia, rifiuto o disinteresse.`
+          }
+        ],
+        reflectionQuestion: `Quali segnali silenziosi (postura, sguardo, tono di voce, risposte brevi) mandi di solito quando sei teso/a o in difficoltà? Che cosa potrebbero capire gli altri vedendoti così?`
+      },
+      {
+        id: `tappa_4`,
+        kicker: `Tappa 4 · Valori, riposo e gioco`,
+        title: `Scegliere ciò che conta oltre le regole rigide`,
+        intro: `Nel Workbook RO-DBT (Tabella 3.1), guarire significa chiedersi ogni giorno se ci stiamo avvicinando ai nostri obiettivi di valore — come amicizia, riposo e gioco — invece di restare prigionieri delle regole rigide del disturbo alimentare.`,
+        comicCaption: `Sabato pomeriggio: Luca si trova davanti a un bivio tra le regole rigide d'isolamento e un'uscita al parco con gli amici.`,
+        comicSvg: `
+          <svg class="comic-svg" viewBox="0 0 540 290" role="img" aria-label="Fumetto Tappa 4: Luca davanti a un bivio tra regole rigide che isolano e valori di amicizia e riposo">
+            <rect x="0" y="0" width="540" height="290" fill="var(--comic-paper)"/>
+            <!-- Panel 1 -->
+            <rect x="10" y="10" width="254" height="270" rx="10" fill="var(--surface-container-low)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">SCENA 1 · L'INVITO</text>
+            <path d="M98 252 C98 198 176 198 176 252 Z" fill="var(--comic-shirt-c)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="137" cy="172" r="24" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M113 168 C115 140 159 140 161 168 Z" fill="var(--comic-hair-a)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <circle cx="129" cy="174" r="2.2" fill="var(--comic-ink)"/>
+            <circle cx="145" cy="174" r="2.2" fill="var(--comic-ink)"/>
+            <line x1="130" y1="186" x2="144" y2="184" stroke="var(--comic-ink)" stroke-width="2.2"/>
+            <rect x="24" y="44" width="224" height="66" rx="12" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="36" y="65" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--primary)">Invito: "Partita al parco</text>
+            <text x="36" y="82" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--primary)">e merenda alle 17!"</text>
+            <text x="36" y="100" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--comic-ink)">Luca: "E se poi perdo il ritmo?"</text>
+
+            <!-- Panel 2: Crossroads -->
+            <rect x="276" y="10" width="254" height="270" rx="10" fill="var(--comic-paper)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="288" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">SCENA 2 · IL BIVIO</text>
+            <!-- Signpost -->
+            <rect x="398" y="104" width="10" height="162" rx="3" fill="var(--tertiary)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <!-- Left sign: rigid rules -->
+            <rect x="288" y="114" width="112" height="50" rx="6" fill="var(--surface-container-high)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="298" y="135" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--comic-ink)">Regole rigide</text>
+            <text x="298" y="152" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">(più controllo, soli)</text>
+            <!-- Right sign: values -->
+            <rect x="406" y="162" width="114" height="54" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="415" y="184" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-primary-container)">I miei Valori</text>
+            <text x="415" y="201" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-primary-container)">(riposo, gioco, amici)</text>
+            <text x="294" y="64" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">Quale strada mi avvicina alla</text>
+            <text x="294" y="82" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">vita che desidero davvero?</text>
+          </svg>
+        `,
+        question: `Qual è l'atteggiamento più utile per Luca davanti a questo bivio?`,
+        choices: [
+          {
+            id: `A`,
+            isCorrect: false,
+            text: `Aspettare di non avere più nessuna ansia o pensiero rigido prima di concedersi un'uscita.`,
+            feedbackTitle: `Se aspettiamo zero ansia, restiamo fermi`,
+            feedbackBody: `Le regole del disturbo alimentare promettono sicurezza solo finché rinunciamo a vivere. Nel lavoro sui "Valued Goals" del manuale RO-DBT, ci si muove verso i propri valori anche portando con sé un po' di disagio: è il gesto concreto che cambia la giornata, non l'assenza di paura.`
+          },
+          {
+            id: `B`,
+            isCorrect: true,
+            text: `Chiedersi "Cosa mi avvicina ai miei valori?" e concedersi un piccolo spazio di riposo, gioco e amicizia anche con un po' di timore.`,
+            feedbackTitle: `Esatto! Riposo e gioco sono parte della cura`,
+            feedbackBody: `Nel Capitolo 1 e nella Tabella 3.1 del manuale viene chiesto esplicitamente: "Mi sono riposato/a e ho giocato oggi?". Per chi ha uno stile ipercontrollato, imparare a fare una pausa e condividere momenti leggeri è un atto terapeutico potente.`
+          },
+          {
+            id: `C`,
+            isCorrect: false,
+            text: `Andare al parco soltanto se poi compensa con ore extra di studio o restrizione per "meritarselo".`,
+            feedbackTitle: `I valori non si pagano con il controllo`,
+            feedbackBody: `Trasformare un momento di amicizia in un debito da "scontare" lascia intatto il comando delle regole rigide. L'amicizia, il riposo e la gioia non sono premi da guadagnare: appartengono a chi sei e ai tuoi valori.`
+          }
+        ],
+        reflectionQuestion: `Se oggi le regole rigide sul controllo facessero un piccolo passo indietro, quale gesto concreto di riposo, gioco o vicinanza sceglierebbero i tuoi valori?`
+      },
+      {
+        id: `tappa_5`,
+        kicker: `Tappa 5 · L'importanza del Team di Cura`,
+        title: `Non si guarisce da soli: l'alleanza terapeutica`,
+        intro: `L'ipercontrollo spinge spesso a voler apparire "il paziente perfetto" che nasconde le ricadute per non deludere. Il Capitolo 1 della RO-DBT insegna che il team di cura (terapeuta, nutrizionista, medico, familiari fidati) è la base sicura in cui allenare l'onestà.`,
+        comicCaption: `Prima della seduta con terapeuta e nutrizionista, Chiara è tentata di nascondere due giorni difficili, ma il team l'accoglie senza giudizio.`,
+        comicSvg: `
+          <svg class="comic-svg" viewBox="0 0 540 290" role="img" aria-label="Fumetto Tappa 5: Chiara che sceglie di essere sincera con il proprio team di cura invece di sembrare perfetta">
+            <rect x="0" y="0" width="540" height="290" fill="var(--comic-paper)"/>
+            <!-- Panel 1 -->
+            <rect x="10" y="10" width="254" height="270" rx="10" fill="var(--surface-container-low)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="22" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">SCENA 1 · IN SALA D'ATTESA</text>
+            <!-- Notebook in hand -->
+            <rect x="114" y="200" width="44" height="52" rx="4" fill="var(--tertiary-container)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <line x1="122" y1="214" x2="150" y2="214" stroke="var(--error)" stroke-width="2"/>
+            <line x1="122" y1="226" x2="150" y2="226" stroke="var(--comic-ink)" stroke-width="1.5"/>
+            <path d="M52 252 C52 204 114 204 114 252 Z" fill="var(--comic-shirt-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="83" cy="178" r="22" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <path d="M61 174 C63 148 103 148 105 174 Z" fill="var(--comic-hair-a)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <circle cx="76" cy="179" r="2.1" fill="var(--comic-ink)"/>
+            <circle cx="90" cy="179" r="2.1" fill="var(--comic-ink)"/>
+            <path d="M76 189 Q83 185 90 189" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+            <rect x="22" y="44" width="224" height="62" rx="14" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="34" y="65" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">Chiara: "E se nascondo questi</text>
+            <text x="34" y="82" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">2 giorni difficili per sembrare</text>
+            <text x="34" y="98" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">una brava paziente?"</text>
+
+            <!-- Panel 2: Care team -->
+            <rect x="276" y="10" width="254" height="270" rx="10" fill="var(--primary-container)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <text x="288" y="30" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">SCENA 2 · IL TEAM DI CURA</text>
+            <!-- Two supportive clinicians -->
+            <path d="M300 252 C300 206 360 206 360 252 Z" fill="var(--primary)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="330" cy="182" r="21" fill="var(--comic-skin-b)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="324" cy="182" r="2" fill="var(--comic-ink)"/>
+            <circle cx="336" cy="182" r="2" fill="var(--comic-ink)"/>
+            <path d="M324 191 Q330 196 336 191" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+
+            <path d="M430 252 C430 206 490 206 490 252 Z" fill="var(--comic-shirt-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="460" cy="182" r="21" fill="var(--comic-skin-a)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+            <circle cx="454" cy="182" r="2" fill="var(--comic-ink)"/>
+            <circle cx="466" cy="182" r="2" fill="var(--comic-ink)"/>
+            <path d="M454 191 Q460 196 466 191" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+
+            <rect x="292" y="44" width="222" height="68" rx="12" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="2"/>
+            <text x="304" y="65" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">Team: "Non cerchiamo perfezione.</text>
+            <text x="304" y="82" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">Siamo nella stessa squadra proprio</text>
+            <text x="304" y="99" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--comic-ink)">per capire insieme le fatiche."</text>
+          </svg>
+        `,
+        question: `Qual è la scelta che aiuta davvero Chiara durante l'incontro con il team di cura?`,
+        choices: [
+          {
+            id: `A`,
+            isCorrect: false,
+            text: `Mostrare solo i progressi per non far preoccupare i curanti e sembrare autonoma.`,
+            feedbackTitle: `Compiacere i curanti isola di nuovo`,
+            feedbackBody: `Voler "proteggere" il team di cura o ottenere un bel voto fa rientrare l'ipercontrollo dalla finestra. Se nascondi le fatiche, resti sola con il sintomo proprio nel posto nato per sostenerti.`
+          },
+          {
+            id: `B`,
+            isCorrect: false,
+            text: `Non dire nulla e aspettare che terapeuta e nutrizionista indovinino da soli cosa è successo.`,
+            feedbackTitle: `L'alleanza ha bisogno della tua voce`,
+            feedbackBody: `Anche il team più attento non può leggere i pensieri. Portare anche una sola frase sincera ("Questa settimana ho faticato su questo punto") trasforma l'incontro da esame a collaborazione reale.`
+          },
+          {
+            id: `C`,
+            isCorrect: true,
+            text: `Condividere con sincerità anche i due giorni difficili, usando il team di cura come alleato per cercare strategie insieme.`,
+            feedbackTitle: `Ottimo! Questa è Apertura Radicale in azione`,
+            feedbackBody: `Il team di cura non è una giuria: è la tua base sicura per allenare l'apertura e la fiducia. Condividere una difficoltà in terapia rende più facile, passo dopo passo, chiedere aiuto anche fuori.`
+          }
+        ],
+        reflectionQuestion: `Che cosa rende difficile, a volte, condividere una fatica con il tuo team di cura (o con una persona fidata)? Cosa ti aiuterebbe a sentirti più al sicuro nel farlo?`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi + in-memory fallback)
+    // =========================================================================
+    const DEFAULT_PIN = `2401`;
+
+    let appState = {
+      clinicianPin: DEFAULT_PIN,
+      gasUrl: ``,
+      gasAutoSync: false,
+      participants: {}
+      // participants[code] = {
+      //   code: string,
+      //   currentStage: number (0..4),
+      //   unlockedStage: number (0..4),
+      //   completedStages: { [stageId]: boolean },
+      //   exploredWrong: { [stageId]: string[] },
+      //   reflections: { [stageId]: string },
+      //   updatedAt: ISO string
+      // }
+    };
+
+    let activeCode = null;
+    let activeStageIdx = 0;
+    let clinicianUnlocked = false;
+    let currentClinicianTab = `matrix`;
+    let pendingPsychoedChoiceId = null;
+    let usingNotebookStorage = false;
+
+    function cloneSafeState() {
+      return JSON.parse(JSON.stringify(appState));
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          usingNotebookStorage = true;
+          if (saved && typeof saved === `object`) {
+            appState.clinicianPin = saved.clinicianPin ? String(saved.clinicianPin) : DEFAULT_PIN;
+            appState.gasUrl = saved.gasUrl ? String(saved.gasUrl) : ``;
+            appState.gasAutoSync = Boolean(saved.gasAutoSync);
+            appState.participants = (saved.participants && typeof saved.participants === `object`) ? saved.participants : {};
+          }
+        } catch (err) {
+          usingNotebookStorage = false;
+        }
+      }
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(cloneSafeState());
+        } catch (err) {
+          // Non-fatal fallback in memory
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. VIEW NAVIGATION & PARTICIPANT LOGIN
+    // =========================================================================
+    function showOnlyView(viewId) {
+      const views = [`view-login`, `view-game`, `view-summary`, `view-clinician`];
+      for (let i = 0; i < views.length; i++) {
+        const el = document.getElementById(views[i]);
+        if (el) {
+          if (views[i] === viewId) {
+            el.classList.remove(`hidden`);
+          } else {
+            el.classList.add(`hidden`);
+          }
+        }
+      }
+    }
+
+    function updateHeaderUserPill() {
+      const pill = document.getElementById(`active-user-pill`);
+      const label = document.getElementById(`active-user-label`);
+      if (!pill || !label) return;
+      if (activeCode && appState.participants[activeCode]) {
+        label.textContent = `Codice: ` + activeCode;
+        pill.classList.remove(`hidden`);
+      } else {
+        pill.classList.add(`hidden`);
+      }
+    }
+
+    function handleLoginKeydown(ev) {
+      if (ev && ev.key === `Enter`) {
+        startOrResumeParticipant();
+      }
+    }
+
+    function startOrResumeParticipant() {
+      const input = document.getElementById(`participant-code-input`);
+      const feedback = document.getElementById(`login-feedback`);
+      if (!input || !feedback) return;
+
+      const rawCode = input.value.trim();
+      if (rawCode.length < 2) {
+        feedback.textContent = `Inserisci almeno 2 caratteri per il tuo nome o codice anonimo.`;
+        feedback.classList.remove(`hidden`);
+        return;
+      }
+      feedback.classList.add(`hidden`);
+
+      // Case-insensitive match so returning teens find their saved profile easily
+      const existingKey = Object.keys(appState.participants).find(function(k) {
+        return k.toLowerCase() === rawCode.toLowerCase();
+      });
+
+      const resolvedKey = existingKey || rawCode;
+      if (!appState.participants[resolvedKey]) {
+        appState.participants[resolvedKey] = {
+          code: resolvedKey,
+          currentStage: 0,
+          unlockedStage: 0,
+          completedStages: {},
+          exploredWrong: {},
+          reflections: {},
+          updatedAt: new Date().toISOString()
+        };
+        persistAppState();
+      }
+
+      activeCode = resolvedKey;
+      const p = appState.participants[activeCode];
+      activeStageIdx = typeof p.currentStage === `number` ? p.currentStage : 0;
+      if (activeStageIdx < 0 || activeStageIdx >= STAGES.length) {
+        activeStageIdx = 0;
+      }
+      pendingPsychoedChoiceId = null;
+      input.value = ``;
+      updateHeaderUserPill();
+
+      const allDone = STAGES.every(function(s) { return Boolean(p.completedStages[s.id]); });
+      if (allDone && p.currentStage >= STAGES.length - 1) {
+        renderSummaryView();
+      } else {
+        renderStageView();
+      }
+    }
+
+    function switchParticipant() {
+      saveCurrentReflection(false);
+      activeCode = null;
+      pendingPsychoedChoiceId = null;
+      updateHeaderUserPill();
+      showOnlyView(`view-login`);
+      const input = document.getElementById(`participant-code-input`);
+      if (input) input.focus();
+    }
+
+    // =========================================================================
+    // 4. STAGE GAME RENDERING & INTERACTIONS
+    // =========================================================================
+    function renderStageView() {
+      if (!activeCode || !appState.participants[activeCode]) {
+        showOnlyView(`view-login`);
+        return;
+      }
+      showOnlyView(`view-game`);
+      const p = appState.participants[activeCode];
+      const stage = STAGES[activeStageIdx];
+      if (!stage) return;
+
+      p.currentStage = activeStageIdx;
+
+      // Update Step Strip
+      const stripLabel = document.getElementById(`step-strip-label`);
+      const stripCells = document.getElementById(`step-strip-cells`);
+      if (stripLabel) {
+        stripLabel.textContent = `Tappa ` + (activeStageIdx + 1) + ` di ` + STAGES.length;
+      }
+      if (stripCells) {
+        stripCells.innerHTML = ``;
+        for (let i = 0; i < STAGES.length; i++) {
+          const st = STAGES[i];
+          const isDone = Boolean(p.completedStages[st.id]);
+          const isUnlocked = i <= (p.unlockedStage || 0) || isDone;
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `season-cell`;
+          btn.textContent = String(i + 1);
+          btn.setAttribute(`aria-label`, `Vai alla Tappa ` + (i + 1));
+          if (i === activeStageIdx) {
+            btn.classList.add(`is-current`);
+          } else if (isDone) {
+            btn.classList.add(`is-done`);
+          } else if (!isUnlocked) {
+            btn.classList.add(`is-locked`);
+            btn.disabled = true;
+          }
+          (function(idx) {
+            btn.onclick = function() {
+              reopenStage(idx);
+            };
+          })(i);
+          stripCells.appendChild(btn);
+        }
+      }
+
+      // Stage Text & Comic
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const introEl = document.getElementById(`stage-intro`);
+      const svgHost = document.getElementById(`comic-svg-host`);
+      const capEl = document.getElementById(`comic-caption`);
+      const qEl = document.getElementById(`stage-question`);
+
+      if (kickerEl) kickerEl.textContent = stage.kicker;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (introEl) introEl.textContent = stage.intro;
+      if (svgHost) svgHost.innerHTML = stage.comicSvg;
+      if (capEl) capEl.textContent = stage.comicCaption;
+      if (qEl) qEl.textContent = stage.question;
+
+      // Choices
+      const choicesHost = document.getElementById(`choices-container`);
+      const stageCompleted = Boolean(p.completedStages[stage.id]);
+      const exploredArr = (p.exploredWrong && p.exploredWrong[stage.id]) ? p.exploredWrong[stage.id] : [];
+
+      if (choicesHost) {
+        choicesHost.innerHTML = ``;
+        for (let c = 0; c < stage.choices.length; c++) {
+          const ch = stage.choices[c];
+          const cBtn = document.createElement(`button`);
+          cBtn.type = `button`;
+          cBtn.className = `choice-btn`;
+          if (stageCompleted && ch.isCorrect) {
+            cBtn.classList.add(`is-correct-selected`);
+          } else if (exploredArr.indexOf(ch.id) !== -1) {
+            cBtn.classList.add(`is-wrong-explored`);
+          }
+
+          const letterSpan = document.createElement(`span`);
+          letterSpan.className = `choice-letter`;
+          letterSpan.textContent = ch.id;
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = ch.text;
+
+          cBtn.appendChild(letterSpan);
+          cBtn.appendChild(textSpan);
+
+          (function(choiceObj) {
+            cBtn.onclick = function() {
+              handleChoiceClick(choiceObj);
+            };
+          })(ch);
+
+          choicesHost.appendChild(cBtn);
+        }
+      }
+
+      // Feedback Panels & Reflection Section
+      const psychoBox = document.getElementById(`psychoed-box`);
+      const successBox = document.getElementById(`success-box`);
+      const reflectionSec = document.getElementById(`reflection-section`);
+      const reflectionLabel = document.getElementById(`reflection-label`);
+      const reflectionTa = document.getElementById(`reflection-textarea`);
+      const saveMeta = document.getElementById(`reflection-save-status`);
+      const syncBanner = document.getElementById(`reflection-sync-banner`);
+      const nextBtn = document.getElementById(`btn-next-stage`);
+
+      if (syncBanner) syncBanner.classList.add(`hidden`);
+
+      if (pendingPsychoedChoiceId) {
+        const wrongChoice = stage.choices.find(function(item) { return item.id === pendingPsychoedChoiceId; });
+        if (wrongChoice && psychoBox) {
+          const pt = document.getElementById(`psychoed-title`);
+          const pb = document.getElementById(`psychoed-body`);
+          if (pt) pt.textContent = wrongChoice.feedbackTitle;
+          if (pb) pb.textContent = wrongChoice.feedbackBody;
+          psychoBox.classList.remove(`hidden`);
+        }
+      } else if (psychoBox) {
+        psychoBox.classList.add(`hidden`);
+      }
+
+      if (stageCompleted) {
+        const correctChoice = stage.choices.find(function(item) { return item.isCorrect; });
+        if (successBox && correctChoice) {
+          const st = document.getElementById(`success-title`);
+          const sb = document.getElementById(`success-body`);
+          if (st) st.textContent = correctChoice.feedbackTitle;
+          if (sb) sb.textContent = correctChoice.feedbackBody;
+          successBox.classList.remove(`hidden`);
+        }
+        if (reflectionSec) reflectionSec.classList.remove(`hidden`);
+        if (reflectionLabel) reflectionLabel.textContent = stage.reflectionQuestion;
+        if (reflectionTa) {
+          reflectionTa.value = (p.reflections && p.reflections[stage.id]) ? p.reflections[stage.id] : ``;
+        }
+        if (saveMeta) {
+          const len = reflectionTa ? reflectionTa.value.trim().length : 0;
+          saveMeta.textContent = len > 0 ? `Riflessione salvata (` + len + ` caratteri)` : `Scrivi la tua riflessione (facoltativa ma preziosa)`;
+        }
+        if (nextBtn) {
+          nextBtn.textContent = activeStageIdx === STAGES.length - 1
+            ? `Completa il Capitolo 1 →`
+            : `Prosegui alla tappa successiva →`;
+        }
+      } else {
+        if (successBox) successBox.classList.add(`hidden`);
+        if (reflectionSec) reflectionSec.classList.add(`hidden`);
+      }
+    }
+
+    function handleChoiceClick(choiceObj) {
+      if (!activeCode || !appState.participants[activeCode]) return;
+      const p = appState.participants[activeCode];
+      const stage = STAGES[activeStageIdx];
+
+      if (choiceObj.isCorrect) {
+        pendingPsychoedChoiceId = null;
+        p.completedStages[stage.id] = true;
+        if ((p.unlockedStage || 0) < activeStageIdx + 1 && activeStageIdx + 1 < STAGES.length) {
+          p.unlockedStage = activeStageIdx + 1;
+        }
+        p.updatedAt = new Date().toISOString();
+        persistAppState();
+        renderStageView();
+        const successBox = document.getElementById(`success-box`);
+        if (successBox) successBox.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      } else {
+        if (!p.exploredWrong[stage.id]) p.exploredWrong[stage.id] = [];
+        if (p.exploredWrong[stage.id].indexOf(choiceObj.id) === -1) {
+          p.exploredWrong[stage.id].push(choiceObj.id);
+        }
+        pendingPsychoedChoiceId = choiceObj.id;
+        p.updatedAt = new Date().toISOString();
+        persistAppState();
+        renderStageView();
+        const psychoBox = document.getElementById(`psychoed-box`);
+        if (psychoBox) psychoBox.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function returnToChoices() {
+      pendingPsychoedChoiceId = null;
+      const psychoBox = document.getElementById(`psychoed-box`);
+      if (psychoBox) psychoBox.classList.add(`hidden`);
+      const choicesHost = document.getElementById(`choices-container`);
+      if (choicesHost) choicesHost.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function handleReflectionInput() {
+      if (!activeCode || !appState.participants[activeCode]) return;
+      const stage = STAGES[activeStageIdx];
+      const ta = document.getElementById(`reflection-textarea`);
+      const status = document.getElementById(`reflection-save-status`);
+      if (!ta || !stage) return;
+
+      const p = appState.participants[activeCode];
+      p.reflections[stage.id] = ta.value;
+      p.updatedAt = new Date().toISOString();
+      persistAppState();
+
+      if (status) {
+        status.textContent = `Salvato in bozza (` + ta.value.trim().length + ` caratteri)`;
+      }
+    }
+
+    async function saveCurrentReflection(showBanner) {
+      if (!activeCode || !appState.participants[activeCode]) return;
+      const stage = STAGES[activeStageIdx];
+      const ta = document.getElementById(`reflection-textarea`);
+      const status = document.getElementById(`reflection-save-status`);
+      const banner = document.getElementById(`reflection-sync-banner`);
+      if (!ta || !stage) return;
+
+      const p = appState.participants[activeCode];
+      p.reflections[stage.id] = ta.value.trim();
+      p.updatedAt = new Date().toISOString();
+      await persistAppState();
+
+      if (status) {
+        status.textContent = `Salvato (` + p.reflections[stage.id].length + ` caratteri)`;
+      }
+
+      if (showBanner && banner) {
+        banner.className = `status-banner is-ok`;
+        banner.textContent = `Riflessione salvata per il codice ` + activeCode + `.`;
+        banner.classList.remove(`hidden`);
+      }
+
+      if (appState.gasAutoSync && appState.gasUrl) {
+        const sent = await pushParticipantToGoogleSheets(p);
+        if (showBanner && banner) {
+          if (sent) {
+            banner.textContent = `Riflessione salvata e inviata online su Google Sheets.`;
+          } else {
+            banner.className = `status-banner is-warn`;
+            banner.textContent = `Salvata localmente. Invio online non riuscito (verifica l'URL o la connessione).`;
+          }
+          banner.classList.remove(`hidden`);
+        }
+      }
+    }
+
+    async function goToNextStage() {
+      await saveCurrentReflection(false);
+      pendingPsychoedChoiceId = null;
+      if (activeStageIdx < STAGES.length - 1) {
+        activeStageIdx += 1;
+        renderStageView();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      } else {
+        renderSummaryView();
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    function reopenStage(idx) {
+      saveCurrentReflection(false);
+      pendingPsychoedChoiceId = null;
+      activeStageIdx = idx;
+      renderStageView();
+    }
+
+    function renderSummaryView() {
+      if (!activeCode || !appState.participants[activeCode]) {
+        showOnlyView(`view-login`);
+        return;
+      }
+      showOnlyView(`view-summary`);
+      const p = appState.participants[activeCode];
+      const host = document.getElementById(`summary-reflections-list`);
+      if (!host) return;
+      host.innerHTML = ``;
+
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = STAGES[i];
+        const card = document.createElement(`div`);
+        card.className = `participant-detail-card`;
+
+        const head = document.createElement(`div`);
+        head.style.display = `flex`;
+        head.style.justifyContent = `space-between`;
+        head.style.alignItems = `center`;
+        head.style.flexWrap = `wrap`;
+        head.style.gap = `var(--space-sm)`;
+
+        const tag = document.createElement(`span`);
+        tag.className = `mono-tag`;
+        tag.textContent = `Tappa ` + (i + 1) + ` · ` + st.title;
+
+        const editBtn = document.createElement(`button`);
+        editBtn.type = `button`;
+        editBtn.className = `btn btn-ghost btn-sm inline-compact-btn`;
+        editBtn.textContent = `Modifica`;
+        (function(idx) {
+          editBtn.onclick = function() { reopenStage(idx); };
+        })(i);
+
+        head.appendChild(tag);
+        head.appendChild(editBtn);
+
+        const qP = document.createElement(`p`);
+        qP.className = `qa-question`;
+        qP.style.margin = `0`;
+        qP.textContent = st.reflectionQuestion;
+
+        const aP = document.createElement(`p`);
+        aP.className = `qa-answer`;
+        const ans = (p.reflections && p.reflections[st.id]) ? p.reflections[st.id].trim() : ``;
+        aP.textContent = ans ? ans : `(Nessuna riflessione scritta per questa tappa)`;
+        if (!ans) aP.style.color = `var(--on-surface-variant)`;
+
+        card.appendChild(head);
+        card.appendChild(qP);
+        card.appendChild(aP);
+        host.appendChild(card);
+      }
+    }
+
+    function downloadParticipantSummaryTxt() {
+      if (!activeCode || !appState.participants[activeCode]) return;
+      const p = appState.participants[activeCode];
+      let lines = [
+        `PERCORSO RO-DBT · CAPITOLO 1 — RIEPILOGO PERSONALE`,
+        `Codice partecipante: ` + p.code,
+        `Data aggiornamento: ` + formatDateIt(p.updatedAt),
+        `====================================================`,
+        ``
+      ];
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = STAGES[i];
+        const ans = (p.reflections && p.reflections[st.id]) ? p.reflections[st.id].trim() : `(Nessuna risposta)`;
+        lines.push(`TAPPA ` + (i + 1) + `: ` + st.title);
+        lines.push(`Domanda: ` + st.reflectionQuestion);
+        lines.push(`Riflessione: ` + ans);
+        lines.push(``);
+      }
+      const txtContent = lines.join(`\n`);
+      const safeName = `RO-DBT_Cap1_` + p.code.replace(/[^a-zA-Z0-9_-]/g, `_`) + `.txt`;
+      downloadTextOrCsv(txtContent, `text/plain`, safeName);
+    }
+
+    // =========================================================================
+    // 5. CLINICIAN AREA (PIN GATE, MATRIX, DETAIL, EXPORT, APPS SCRIPT)
+    // =========================================================================
+    function toggleClinicianView() {
+      const clinView = document.getElementById(`view-clinician`);
+      if (!clinView) return;
+      if (!clinView.classList.contains(`hidden`)) {
+        closeClinicianArea();
+        return;
+      }
+      saveCurrentReflection(false);
+      showOnlyView(`view-clinician`);
+      renderClinicianState();
+    }
+
+    function closeClinicianArea() {
+      if (activeCode && appState.participants[activeCode]) {
+        const p = appState.participants[activeCode];
+        const allDone = STAGES.every(function(s) { return Boolean(p.completedStages[s.id]); });
+        if (allDone && p.currentStage >= STAGES.length - 1) {
+          renderSummaryView();
+        } else {
+          renderStageView();
+        }
+      } else {
+        showOnlyView(`view-login`);
+      }
+    }
+
+    function lockAndExitClinician() {
+      clinicianUnlocked = false;
+      const pinInput = document.getElementById(`clinician-pin-input`);
+      if (pinInput) pinInput.value = ``;
+      closeClinicianArea();
+    }
+
+    function handlePinKeydown(ev) {
+      if (ev && ev.key === `Enter`) {
+        unlockClinicianArea();
+      }
+    }
+
+    function unlockClinicianArea() {
+      const pinInput = document.getElementById(`clinician-pin-input`);
+      const errBanner = document.getElementById(`pin-error-banner`);
+      if (!pinInput || !errBanner) return;
+
+      const entered = pinInput.value.trim();
+      const expected = appState.clinicianPin || DEFAULT_PIN;
+      if (entered === expected) {
+        clinicianUnlocked = true;
+        errBanner.classList.add(`hidden`);
+        pinInput.value = ``;
+        renderClinicianState();
+      } else {
+        errBanner.textContent = `PIN non corretto. Verifica il codice e riprova.`;
+        errBanner.classList.remove(`hidden`);
+      }
+    }
+
+    function renderClinicianState() {
+      const gate = document.getElementById(`clinician-pin-gate`);
+      const dash = document.getElementById(`clinician-dashboard`);
+      if (!gate || !dash) return;
+
+      if (!clinicianUnlocked) {
+        gate.classList.remove(`hidden`);
+        dash.classList.add(`hidden`);
+        return;
+      }
+
+      gate.classList.add(`hidden`);
+      dash.classList.remove(`hidden`);
+      renderClinicianDashboard();
+    }
+
+    function setClinicianTab(tabKey) {
+      currentClinicianTab = tabKey;
+      const tabs = [`matrix`, `export`, `sheets`];
+      for (let i = 0; i < tabs.length; i++) {
+        const key = tabs[i];
+        const btn = document.getElementById(`tab-btn-` + key);
+        const panel = document.getElementById(`clinician-tab-` + key);
+        if (btn) {
+          if (key === tabKey) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+        if (panel) {
+          if (key === tabKey) panel.classList.remove(`hidden`);
+          else panel.classList.add(`hidden`);
+        }
+      }
+    }
+
+    function getParticipantListSorted() {
+      return Object.keys(appState.participants).sort().map(function(k) {
+        return appState.participants[k];
+      });
+    }
+
+    function renderClinicianDashboard() {
+      const list = getParticipantListSorted();
+
+      // KPIs
+      let completedCount = 0;
+      let totalReflections = 0;
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        const done = STAGES.every(function(s) { return Boolean(p.completedStages[s.id]); });
+        if (done) completedCount += 1;
+        for (let j = 0; j < STAGES.length; j++) {
+          const val = p.reflections ? p.reflections[STAGES[j].id] : ``;
+          if (val && val.trim().length > 0) totalReflections += 1;
+        }
+      }
+
+      const kpiP = document.getElementById(`kpi-participants`);
+      const kpiC = document.getElementById(`kpi-completed`);
+      const kpiR = document.getElementById(`kpi-reflections`);
+      const kpiS = document.getElementById(`kpi-sheets-status`);
+      const kpiM = document.getElementById(`kpi-storage-mode`);
+
+      if (kpiP) kpiP.textContent = String(list.length);
+      if (kpiC) kpiC.textContent = String(completedCount);
+      if (kpiR) kpiR.textContent = String(totalReflections);
+      if (kpiS) kpiS.textContent = appState.gasUrl ? `Collegato` : `Non collegato`;
+      if (kpiM) kpiM.textContent = usingNotebookStorage ? `Persistenza AppState attiva` : `Memoria sessione + Sheets`;
+
+      // Settings fields
+      const gasInput = document.getElementById(`gas-url-input`);
+      const gasCheck = document.getElementById(`gas-autosync-checkbox`);
+      const gasCodeBox = document.getElementById(`gas-script-code`);
+      if (gasInput) gasInput.value = appState.gasUrl || ``;
+      if (gasCheck) gasCheck.checked = Boolean(appState.gasAutoSync);
+      if (gasCodeBox) gasCodeBox.value = buildGoogleAppsScriptTemplate();
+
+      // Matrix Table (Participants in columns = ascissa; Questions in rows = ordinata)
+      const emptyBanner = document.getElementById(`matrix-empty-state`);
+      const tableWrap = document.getElementById(`matrix-table-wrap`);
+      const thead = document.getElementById(`matrix-thead`);
+      const tbody = document.getElementById(`matrix-tbody`);
+
+      if (list.length === 0) {
+        if (emptyBanner) emptyBanner.classList.remove(`hidden`);
+        if (tableWrap) tableWrap.classList.add(`hidden`);
+      } else {
+        if (emptyBanner) emptyBanner.classList.add(`hidden`);
+        if (tableWrap) tableWrap.classList.remove(`hidden`);
+        const rows = buildChapterMatrixRows(list);
+        if (thead && tbody && rows.length > 0) {
+          thead.innerHTML = ``;
+          tbody.innerHTML = ``;
+
+          const headTr = document.createElement(`tr`);
+          for (let c = 0; c < rows[0].length; c++) {
+            const th = document.createElement(`th`);
+            th.textContent = rows[0][c];
+            headTr.appendChild(th);
+          }
+          thead.appendChild(headTr);
+
+          for (let r = 1; r < rows.length; r++) {
+            const tr = document.createElement(`tr`);
+            for (let c = 0; c < rows[r].length; c++) {
+              const td = document.createElement(`td`);
+              td.textContent = rows[r][c] || `—`;
+              tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+          }
+        }
+      }
+
+      // Participant Dropdown & Detail
+      const select = document.getElementById(`clinician-participant-select`);
+      const delBtn = document.getElementById(`btn-delete-participant`);
+      if (select) {
+        const prev = select.value;
+        select.innerHTML = ``;
+        if (list.length === 0) {
+          const opt = document.createElement(`option`);
+          opt.value = ``;
+          opt.textContent = `Nessun partecipante registrato`;
+          select.appendChild(opt);
+          if (delBtn) delBtn.disabled = true;
+        } else {
+          for (let i = 0; i < list.length; i++) {
+            const opt = document.createElement(`option`);
+            opt.value = list[i].code;
+            opt.textContent = list[i].code;
+            select.appendChild(opt);
+          }
+          if (prev && appState.participants[prev]) {
+            select.value = prev;
+          }
+          if (delBtn) {
+            delBtn.disabled = false;
+            delBtn.dataset.armed = `false`;
+            delBtn.textContent = `Elimina partecipante`;
+          }
+        }
+        renderSelectedParticipantDetail();
+      }
+
+      setClinicianTab(currentClinicianTab);
+    }
+
+    function renderSelectedParticipantDetail() {
+      const select = document.getElementById(`clinician-participant-select`);
+      const host = document.getElementById(`clinician-participant-detail`);
+      const delBtn = document.getElementById(`btn-delete-participant`);
+      if (!select || !host) return;
+
+      if (delBtn) {
+        delBtn.dataset.armed = `false`;
+        delBtn.textContent = `Elimina partecipante`;
+      }
+
+      const code = select.value;
+      const p = appState.participants[code];
+      host.innerHTML = ``;
+
+      if (!p) {
+        const emptyP = document.createElement(`p`);
+        emptyP.className = `field-hint`;
+        emptyP.textContent = `Seleziona un partecipante per visualizzare le sue risposte.`;
+        host.appendChild(emptyP);
+        return;
+      }
+
+      const doneCount = STAGES.filter(function(s) { return Boolean(p.completedStages[s.id]); }).length;
+      const meta = document.createElement(`div`);
+      meta.style.display = `flex`;
+      meta.style.flexWrap = `wrap`;
+      meta.style.gap = `var(--space-md)`;
+      meta.innerHTML = ``;
+
+      const m1 = document.createElement(`span`);
+      m1.className = `mono-tag`;
+      m1.textContent = `Tappe completate: ` + doneCount + `/` + STAGES.length;
+      const m2 = document.createElement(`span`);
+      m2.className = `save-meta`;
+      m2.textContent = `Ultimo aggiornamento: ` + formatDateIt(p.updatedAt);
+
+      meta.appendChild(m1);
+      meta.appendChild(m2);
+      host.appendChild(meta);
+
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = STAGES[i];
+        const block = document.createElement(`div`);
+        block.className = `qa-item`;
+
+        const q = document.createElement(`div`);
+        q.className = `qa-question`;
+        const wrongList = (p.exploredWrong && p.exploredWrong[st.id]) ? p.exploredWrong[st.id] : [];
+        const wrongNote = wrongList.length > 0 ? ` (Approfondimenti esplorati: ` + wrongList.join(`, `) + `)` : ``;
+        q.textContent = `Tappa ` + (i + 1) + ` — ` + st.reflectionQuestion + wrongNote;
+
+        const a = document.createElement(`p`);
+        a.className = `qa-answer`;
+        const txt = (p.reflections && p.reflections[st.id]) ? p.reflections[st.id].trim() : ``;
+        a.textContent = txt ? txt : `(Nessuna riflessione inserita)`;
+        if (!txt) a.style.color = `var(--on-surface-variant)`;
+
+        block.appendChild(q);
+        block.appendChild(a);
+        host.appendChild(block);
+      }
+    }
+
+    function handleDeleteParticipantClick(btn) {
+      const select = document.getElementById(`clinician-participant-select`);
+      if (!select || !btn) return;
+      const code = select.value;
+      if (!code || !appState.participants[code]) return;
+
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Conferma eliminazione (` + code + `)`;
+        return;
+      }
+
+      delete appState.participants[code];
+      if (activeCode === code) {
+        activeCode = null;
+        updateHeaderUserPill();
+      }
+      persistAppState();
+      renderClinicianDashboard();
+    }
+
+    // =========================================================================
+    // 6. MATRIX BUILDER, PURE-JS EXCEL (.XLSX) & CSV EXPORTER
+    // =========================================================================
+    function buildChapterMatrixRows(participantsList) {
+      // Column 0 (ordinata) = Domanda / Campo
+      // Columns 1..N (ascissa) = Nomi / Codici dei partecipanti
+      const header = [`Domanda / Campo (Capitolo 1)`];
+      const rowStage = [`Tappe completate`];
+      const rowUpdated = [`Ultimo aggiornamento`];
+
+      for (let i = 0; i < participantsList.length; i++) {
+        const p = participantsList[i];
+        header.push(p.code);
+        const doneCount = STAGES.filter(function(s) { return Boolean(p.completedStages[s.id]); }).length;
+        rowStage.push(doneCount + `/` + STAGES.length);
+        rowUpdated.push(formatDateIt(p.updatedAt));
+      }
+
+      const rows = [header, rowStage, rowUpdated];
+
+      for (let s = 0; s < STAGES.length; s++) {
+        const st = STAGES[s];
+        const qRow = [`Tappa ` + (s + 1) + `: ` + st.reflectionQuestion];
+        for (let i = 0; i < participantsList.length; i++) {
+          const p = participantsList[i];
+          const val = (p.reflections && p.reflections[st.id]) ? p.reflections[st.id].trim() : ``;
+          qRow.push(val);
+        }
+        rows.push(qRow);
+      }
+      return rows;
+    }
+
+    function exportChapterCsv() {
+      const list = getParticipantListSorted();
+      const banner = document.getElementById(`export-feedback`);
+      if (list.length === 0) {
+        if (banner) {
+          banner.className = `status-banner is-warn`;
+          banner.textContent = `Nessun dato partecipante da esportare.`;
+          banner.classList.remove(`hidden`);
+        }
+        return;
+      }
+
+      const rows = buildChapterMatrixRows(list);
+      const csvLines = rows.map(function(row) {
+        return row.map(function(cell) {
+          const s = String(cell == null ? `` : cell).replace(/"/g, `""`);
+          return `"` + s + `"`;
+        }).join(`,`);
+      });
+      // UTF-8 BOM for Excel CSV compatibility
+      const csvString = `\uFEFF` + csvLines.join(`\r\n`);
+      downloadTextOrCsv(csvString, `text/csv`, `RO-DBT_Capitolo1_Riflessioni.csv`);
+      if (banner) {
+        banner.className = `status-banner is-ok`;
+        banner.textContent = `File CSV generato con ` + list.length + ` partecipanti in colonna e le domande in riga.`;
+        banner.classList.remove(`hidden`);
+      }
+    }
+
+    function downloadTextOrCsv(content, contentType, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        try {
+          window.notebookAppApi.triggerFileDownload({
+            content: content,
+            contentType: contentType,
+            encoding: `UTF-8`,
+            filename: filename
+          });
+          return;
+        } catch (err) {
+          // Fallback to Blob below
+        }
+      }
+      const blob = new Blob([content], { type: contentType + `;charset=utf-8` });
+      triggerBlobDownload(blob, filename);
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function exportWorkbookXlsx() {
+      const list = getParticipantListSorted();
+      const banner = document.getElementById(`export-feedback`);
+      if (list.length === 0) {
+        if (banner) {
+          banner.className = `status-banner is-warn`;
+          banner.textContent = `Nessun partecipante registrato da esportare in Excel.`;
+          banner.classList.remove(`hidden`);
+        }
+        return;
+      }
+
+      try {
+        const sheets = CHAPTERS_META.map(function(ch) {
+          return {
+            name: ch.sheetName,
+            rows: buildChapterMatrixRows(list)
+          };
+        });
+        const xlsxBytes = buildXlsxZipBytes(sheets);
+        const blob = new Blob([xlsxBytes], {
+          type: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+        });
+        triggerBlobDownload(blob, `RO-DBT_Capitolo1_Riflessioni.xlsx`);
+
+        if (banner) {
+          banner.className = `status-banner is-ok`;
+          banner.textContent = `File Excel (.xlsx) scaricato: 1 foglio per capitolo, ` + list.length + ` partecipanti in colonna (ascissa) e domande in riga (ordinata).`;
+          banner.classList.remove(`hidden`);
+        }
+      } catch (err) {
+        if (banner) {
+          banner.className = `status-banner is-error`;
+          banner.textContent = `Errore nella generazione del file Excel. Prova il download CSV.`;
+          banner.classList.remove(`hidden`);
+        }
+      }
+    }
+
+    function sanitizeSheetName(name) {
+      const cleaned = String(name || `Foglio`).replace(/[\\/?*\[\]:]/g, `-`).trim();
+      return cleaned.slice(0, 31) || `Capitolo`;
+    }
+
+    function escapeXml(str) {
+      const clean = String(str == null ? `` : str).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ``);
+      return clean
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&apos;`);
+    }
+
+    function colIndexToLetter(colIdx) {
+      let n = colIdx + 1;
+      let letters = ``;
+      while (n > 0) {
+        const rem = (n - 1) % 26;
+        letters = String.fromCharCode(65 + rem) + letters;
+        n = Math.floor((n - 1) / 26);
+      }
+      return letters;
+    }
+
+    function buildWorksheetXml(rows) {
+      const maxCols = rows.reduce(function(m, r) { return Math.max(m, r.length); }, 1);
+      let colsXml = `<cols><col min="1" max="1" width="50" customWidth="1"/>`;
+      if (maxCols > 1) {
+        colsXml += `<col min="2" max="` + maxCols + `" width="36" customWidth="1"/>`;
+      }
+      colsXml += `</cols>`;
+
+      let sheetDataXml = `<sheetData>`;
+      for (let r = 0; r < rows.length; r++) {
+        const rowNum = r + 1;
+        sheetDataXml += `<row r="` + rowNum + `">`;
+        const row = rows[r];
+        for (let c = 0; c < row.length; c++) {
+          const ref = colIndexToLetter(c) + rowNum;
+          const styleIdx = r === 0 ? `1` : `2`;
+          const val = escapeXml(row[c]);
+          sheetDataXml += `<c r="` + ref + `" s="` + styleIdx + `" t="inlineStr"><is><t xml:space="preserve">` + val + `</t></is></c>`;
+        }
+        sheetDataXml += `</row>`;
+      }
+      sheetDataXml += `</sheetData>`;
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        colsXml +
+        sheetDataXml +
+        `</worksheet>`;
+    }
+
+    function buildXlsxZipBytes(sheets) {
+      const files = [];
+
+      // 1. [Content_Types].xml
+      let contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+        `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+        `<Default Extension="xml" ContentType="application/xml"/>` +
+        `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
+        `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`;
+      for (let i = 0; i < sheets.length; i++) {
+        contentTypes += `<Override PartName="/xl/worksheets/sheet` + (i + 1) + `.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`;
+      }
+      contentTypes += `</Types>`;
+      files.push({ name: `[Content_Types].xml`, data: contentTypes });
+
+      // 2. _rels/.rels
+      const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+        `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>` +
+        `</Relationships>`;
+      files.push({ name: `_rels/.rels`, data: rootRels });
+
+      // 3. xl/workbook.xml & xl/_rels/workbook.xml.rels
+      let wbSheetsXml = ``;
+      let wbRelsXml = ``;
+      for (let i = 0; i < sheets.length; i++) {
+        const sName = escapeXml(sanitizeSheetName(sheets[i].name));
+        wbSheetsXml += `<sheet name="` + sName + `" sheetId="` + (i + 1) + `" r:id="rId` + (i + 1) + `"/>`;
+        wbRelsXml += `<Relationship Id="rId` + (i + 1) + `" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet` + (i + 1) + `.xml"/>`;
+      }
+      wbRelsXml += `<Relationship Id="rId` + (sheets.length + 1) + `" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+        `<sheets>` + wbSheetsXml + `</sheets></workbook>`;
+      files.push({ name: `xl/workbook.xml`, data: workbookXml });
+
+      const workbookRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+        wbRelsXml + `</Relationships>`;
+      files.push({ name: `xl/_rels/workbook.xml.rels`, data: workbookRels });
+
+      // 4. xl/styles.xml (style 1 = bold green header, style 2 = wrapped body)
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        `<fonts count="2">` +
+        `<font><sz val="11"/><name val="Calibri"/></font>` +
+        `<font><b/><sz val="11"/><color rgb="FF1F4D30"/><name val="Calibri"/></font>` +
+        `</fonts>` +
+        `<fills count="3">` +
+        `<fill><patternFill patternType="none"/></fill>` +
+        `<fill><patternFill patternType="gray125"/></fill>` +
+        `<fill><patternFill patternType="solid"><fgColor rgb="FFD8EFE0"/></patternFill></fill>` +
+        `</fills>` +
+        `<borders count="2">` +
+        `<border/>` +
+        `<border><left style="thin"><color rgb="FFCBC5B8"/></left><right style="thin"><color rgb="FFCBC5B8"/></right><top style="thin"><color rgb="FFCBC5B8"/></top><bottom style="thin"><color rgb="FFCBC5B8"/></bottom></border>` +
+        `</borders>` +
+        `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
+        `<cellXfs count="3">` +
+        `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>` +
+        `<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf>` +
+        `<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>` +
+        `</cellXfs>` +
+        `</styleSheet>`;
+      files.push({ name: `xl/styles.xml`, data: stylesXml });
+
+      // 5. Worksheets
+      for (let i = 0; i < sheets.length; i++) {
+        files.push({
+          name: `xl/worksheets/sheet` + (i + 1) + `.xml`,
+          data: buildWorksheetXml(sheets[i].rows)
+        });
+      }
+
+      return createZipStoreArchive(files);
+    }
+
+    function crc32Bytes(bytes) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i];
+        for (let b = 0; b < 8; b++) {
+          crc = (crc >>> 1) ^ (crc & 1 ? 0xEDB88320 : 0);
+        }
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function createZipStoreArchive(entries) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (let i = 0; i < entries.length; i++) {
+        const nameBytes = encoder.encode(entries[i].name);
+        const dataBytes = encoder.encode(entries[i].data);
+        const crc = crc32Bytes(dataBytes);
+
+        // Local file header (30 bytes + name + data)
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034B50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+        lv.setUint16(8, 0, true);      // STORE compression
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x5421, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+
+        localParts.push(lh, dataBytes);
+
+        // Central directory header (46 bytes + name)
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014B50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5421, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+
+        centralParts.push(ch);
+        offset += lh.length + dataBytes.length;
+      }
+
+      let centralSize = 0;
+      for (let i = 0; i < centralParts.length; i++) {
+        centralSize += centralParts[i].length;
+      }
+
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054B50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const totalSize = offset + centralSize + eocd.length;
+      const out = new Uint8Array(totalSize);
+      let pos = 0;
+      for (let i = 0; i < localParts.length; i++) {
+        out.set(localParts[i], pos);
+        pos += localParts[i].length;
+      }
+      for (let i = 0; i < centralParts.length; i++) {
+        out.set(centralParts[i], pos);
+        pos += centralParts[i].length;
+      }
+      out.set(eocd, pos);
+      return out;
+    }
+
+    // =========================================================================
+    // 7. GOOGLE APPS SCRIPT INTEGRATION & PIN SETTINGS
+    // =========================================================================
+    function isValidHttpsUrl(urlStr) {
+      if (!urlStr) return false;
+      try {
+        const u = new URL(urlStr);
+        return u.protocol === `https:`;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function saveClinicianSettings() {
+      const gasInput = document.getElementById(`gas-url-input`);
+      const gasCheck = document.getElementById(`gas-autosync-checkbox`);
+      const banner = document.getElementById(`gas-status-banner`);
+      if (!gasInput || !gasCheck || !banner) return;
+
+      const rawUrl = gasInput.value.trim();
+      if (rawUrl && !isValidHttpsUrl(rawUrl)) {
+        banner.className = `status-banner is-error`;
+        banner.textContent = `L'URL deve iniziare con https: ed essere valido.`;
+        banner.classList.remove(`hidden`);
+        return;
+      }
+
+      appState.gasUrl = rawUrl;
+      appState.gasAutoSync = Boolean(gasCheck.checked);
+      await persistAppState();
+      renderClinicianDashboard();
+
+      banner.className = `status-banner is-ok`;
+      banner.textContent = rawUrl
+        ? `Impostazioni Google Apps Script salvate.`
+        : `URL rimosso. Collegamento online disattivato.`;
+      banner.classList.remove(`hidden`);
+    }
+
+    function buildPayloadForParticipant(p) {
+      const doneCount = STAGES.filter(function(s) { return Boolean(p.completedStages[s.id]); }).length;
+      const rows = [
+        { label: `Tappe completate`, value: doneCount + `/` + STAGES.length },
+        { label: `Ultimo aggiornamento`, value: formatDateIt(p.updatedAt) }
+      ];
+      for (let i = 0; i < STAGES.length; i++) {
+        const st = STAGES[i];
+        rows.push({
+          label: `Tappa ` + (i + 1) + `: ` + st.reflectionQuestion,
+          value: (p.reflections && p.reflections[st.id]) ? p.reflections[st.id].trim() : ``
+        });
+      }
+      return {
+        sheetName: CHAPTERS_META[0].sheetName,
+        participantCode: p.code,
+        rows: rows
+      };
+    }
+
+    async function pushParticipantToGoogleSheets(p) {
+      if (!appState.gasUrl || !isValidHttpsUrl(appState.gasUrl)) return false;
+      try {
+        const payload = buildPayloadForParticipant(p);
+        await fetch(appState.gasUrl, {
+          method: `POST`,
+          mode: `no-cors`,
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function syncAllParticipantsToSheets() {
+      const banner = document.getElementById(`gas-status-banner`);
+      if (!banner) return;
+
+      if (!appState.gasUrl || !isValidHttpsUrl(appState.gasUrl)) {
+        banner.className = `status-banner is-error`;
+        banner.textContent = `Inserisci e salva prima un URL valido di Google Apps Script.`;
+        banner.classList.remove(`hidden`);
+        return;
+      }
+
+      const list = getParticipantListSorted();
+      if (list.length === 0) {
+        banner.className = `status-banner is-warn`;
+        banner.textContent = `Nessun partecipante da inviare.`;
+        banner.classList.remove(`hidden`);
+        return;
+      }
+
+      banner.className = `status-banner is-ok`;
+      banner.textContent = `Invio in corso di ` + list.length + ` partecipanti...`;
+      banner.classList.remove(`hidden`);
+
+      let okCount = 0;
+      for (let i = 0; i < list.length; i++) {
+        const ok = await pushParticipantToGoogleSheets(list[i]);
+        if (ok) okCount += 1;
+      }
+
+      if (okCount === list.length) {
+        banner.className = `status-banner is-ok`;
+        banner.textContent = `Richiesta di invio completata per ` + okCount + ` partecipanti. Controlla il tuo foglio Google Sheets.`;
+      } else {
+        banner.className = `status-banner is-warn`;
+        banner.textContent = `Inviati ` + okCount + ` su ` + list.length + ` partecipanti (verifica permessi di rete o deployment Web App).`;
+      }
+    }
+
+    function buildGoogleAppsScriptTemplate() {
+      return [
+        `function doPost(e) {`,
+        `  var lock = LockService.getScriptLock();`,
+        `  lock.waitLock(10000);`,
+        `  try {`,
+        `    var data = JSON.parse(e.postData.contents);`,
+        `    var ss = SpreadsheetApp.getActiveSpreadsheet();`,
+        `    var sheetName = data.sheetName || "Capitolo 1 - Stile OC";`,
+        `    var sheet = ss.getSheetByName(sheetName);`,
+        `    if (!sheet) {`,
+        `      sheet = ss.insertSheet(sheetName);`,
+        `      sheet.getRange(1, 1).setValue("Domanda / Campo (" + sheetName + ")").setFontWeight("bold");`,
+        `    }`,
+        `    var code = String(data.participantCode || "Anonimo").trim();`,
+        `    var rows = data.rows || [];`,
+        `    var lastCol = Math.max(sheet.getLastColumn(), 1);`,
+        `    var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];`,
+        `    var targetCol = -1;`,
+        `    for (var c = 1; c < headers.length; c++) {`,
+        `      if (String(headers[c]).trim().toLowerCase() === code.toLowerCase()) {`,
+        `        targetCol = c + 1;`,
+        `        break;`,
+        `      }`,
+        `    }`,
+        `    if (targetCol === -1) {`,
+        `      targetCol = headers.length + 1;`,
+        `      sheet.getRange(1, targetCol).setValue(code).setFontWeight("bold");`,
+        `    }`,
+        `    for (var r = 0; r < rows.length; r++) {`,
+        `      var rowIdx = r + 2;`,
+        `      sheet.getRange(rowIdx, 1).setValue(rows[r].label);`,
+        `      sheet.getRange(rowIdx, targetCol).setValue(rows[r].value).setWrap(true);`,
+        `    }`,
+        `    return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))`,
+        `      .setMimeType(ContentService.MimeType.JSON);`,
+        `  } finally {`,
+        `    lock.releaseLock();`,
+        `  }`,
+        `}`
+      ].join(`\n`);
+    }
+
+    async function copyAppsScriptCode() {
+      const codeBox = document.getElementById(`gas-script-code`);
+      const fb = document.getElementById(`copy-script-feedback`);
+      if (!codeBox) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(codeBox.value);
+        } else {
+          codeBox.select();
+          document.execCommand(`copy`);
+        }
+        if (fb) fb.textContent = `Codice copiato!`;
+      } catch (err) {
+        if (fb) fb.textContent = `Seleziona e copia manualmente il codice.`;
+      }
+    }
+
+    async function updateClinicianPin() {
+      const input = document.getElementById(`new-pin-input`);
+      const banner = document.getElementById(`pin-update-banner`);
+      if (!input || !banner) return;
+
+      const nextPin = input.value.trim();
+      if (nextPin.length < 4 || nextPin.length > 12) {
+        banner.className = `status-banner is-error`;
+        banner.textContent = `Il PIN deve avere tra 4 e 12 caratteri.`;
+        banner.classList.remove(`hidden`);
+        return;
+      }
+
+      appState.clinicianPin = nextPin;
+      await persistAppState();
+      input.value = ``;
+      banner.className = `status-banner is-ok`;
+      banner.textContent = `PIN clinico aggiornato con successo.`;
+      banner.classList.remove(`hidden`);
+    }
+
+    function formatDateIt(isoStr) {
+      if (!isoStr) return `—`;
+      try {
+        const d = new Date(isoStr);
+        return d.toLocaleDateString(`it-IT`, { day: `2-digit`, month: `2-digit`, year: `numeric` }) +
+          ` ` + d.toLocaleTimeString(`it-IT`, { hour: `2-digit`, minute: `2-digit` });
+      } catch (e) {
+        return String(isoStr);
+      }
+    }
+
+    // =========================================================================
+    // 8. BOOTSTRAP
+    // =========================================================================
+    async function initApp() {
+      await loadAppState();
+      updateHeaderUserPill();
+      showOnlyView(`view-login`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
